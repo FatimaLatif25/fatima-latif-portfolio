@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-dark-bg: #ffffff;
+  --color-dark-card: #ffffff;
+  --color-dark-border: #e1e7ee;
+  --color-dark-text: #172033;
+  --color-dark-muted: #536174;
+
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #1d4ed8;
+  --color-primary-400: #2563eb;
+  --color-primary-500: #2563eb;
+  --color-primary-600: #1d4ed8;
+  --color-primary-700: #1e40af;
+  --color-primary-800: #1e3a8a;
+  --color-primary-900: #172554;
+  --color-primary-950: #0c1a38;
+
+  --color-accent-cyan: #4d85df;
+  --color-accent-rose: #c84f59;
+  --color-accent-emerald: #278653;
+  --color-accent-blue: #1d4ed8;
+
+  --font-sans: 'DM Sans', sans-serif;
+
+  --animate-float-slow: float 6s ease-in-out infinite;
+  --animate-float-medium: float 4s ease-in-out infinite;
+  --animate-pulse-subtle: pulseSubtle 3s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pulseSubtle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+  
+  body {
+    background-color: var(--color-dark-bg);
+    color: var(--color-dark-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition-property: color, background-color;
+    transition-duration: 300ms;
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background-color: var(--color-dark-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-dark-border);
+    border-radius: 9999px;
+    transition-property: background-color;
+    transition-duration: 200ms;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-primary-600);
+  }
+}
+
+@utility glassmorphism {
+  background: var(--color-dark-card);
+  border: 1px solid var(--color-dark-border);
+}
+
+@utility glassmorphism-hover {
+  @apply transition-all duration-300;
+}
+
+.glassmorphism-hover:hover {
+  box-shadow: 0 14px 32px -20px rgba(0, 0, 0, 0.55);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+@utility text-gradient {
+  background-clip: text;
+  color: transparent;
+  background-image: none;
+  color: var(--color-primary-300);
+}
+
+@utility text-gradient-rose {
+  background-clip: text;
+  color: transparent;
+  background-image: none;
+  color: var(--color-primary-300);
+}
+
+@utility form-input {
+  @apply transition-all duration-300 w-full px-4 py-3 rounded-xl;
+  background-color: rgba(11, 15, 25, 0.6);
+  border: 1px solid var(--color-dark-border);
+  color: var(--color-dark-text);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.hero-grid {
+  background-image: linear-gradient(rgba(37, 99, 235, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 99, 235, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.social-icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid var(--color-dark-border);
+  border-radius: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #536174;
+  background: var(--color-dark-card);
+  transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.social-icon:hover {
+  color: var(--color-primary-300);
+  border-color: var(--color-primary-500);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
