@@ -15,7 +15,7 @@ export const portfolioData = {
     title: 'Frontend Developer',
     experience: '2 Years of Experience',
     intro: 'I build responsive, reliable web experiences for marketplaces, business tools, and healthcare products. My work brings clear interfaces, thoughtful workflows, and dependable API integrations together.',
-    resumeUrl: '/Fatima_Latif_Resume.pdf',
+    resumeUrl: '/Fatima_Lateef.pdf',
     socials: {
       github: 'https://github.com/FatimaLatif25',
       linkedin: 'https://www.linkedin.com/in/fatima-latif-78055723a/',
